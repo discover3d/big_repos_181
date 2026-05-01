@@ -1,0 +1,32 @@
+[gd_scene load_steps=8 format=3 uid="uid://fws26dyeo2qs"]
+
+[ext_resource type="Script" path="res://levels/Level.cs" id="1_1mj2g"]
+[ext_resource type="PackedScene" uid="uid://cimbq4pcxod25" path="res://features/ui/gameOver/gameOver.tscn" id="2_020t2"]
+[ext_resource type="PackedScene" uid="uid://ctyf8fj4jwwuq" path="res://features/ui/hud/HUD.tscn" id="2_oxcud"]
+[ext_resource type="PackedScene" uid="uid://exgvqayukejx" path="res://features/ui/endLevel/endLevel.tscn" id="3_h81h6"]
+[ext_resource type="PackedScene" uid="uid://dkeskjr7rkkeg" path="res://features/world/endZone/endZone.tscn" id="3_neyrg"]
+[ext_resource type="PackedScene" uid="uid://brbcxupsxnf6f" path="res://features/ui/pauseMenu/pause_menu.tscn" id="4_bj0pf"]
+[ext_resource type="PackedScene" uid="uid://ddx1mgeb1cakj" path="res://features/ui/UI.tscn" id="4_lonco"]
+
+[node name="level" type="Node2D" node_paths=PackedStringArray("LevelSquares", "HUD", "PauseMenu")]
+script = ExtResource("1_1mj2g")
+GameOverScene = ExtResource("2_020t2")
+EndLevelScene = ExtResource("3_h81h6")
+UiScene = ExtResource("4_lonco")
+LevelSquares = []
+HUD = NodePath("HUD")
+PauseMenu = NodePath("PauseMenu")
+
+[node name="HUD" parent="." instance=ExtResource("2_oxcud")]
+
+[node name="endZone" parent="." instance=ExtResource("3_neyrg")]
+position = Vector2(193, 12)
+scale = Vector2(0.1, 0.1)
+
+[node name="PauseMenu" parent="." instance=ExtResource("4_bj0pf")]
+visible = false
+
+[connection signal="End" from="endZone" to="." method="onEndZoneEnd"]
+[connection signal="Close" from="PauseMenu" to="." method="onPauseMenuClose"]
+[connection signal="QuitGame" from="PauseMenu" to="." method="onPauseMenuQuitGame"]
+[connection signal="RetryLevel" from="PauseMenu" to="." method="onPauseMenuRetryLevel"]

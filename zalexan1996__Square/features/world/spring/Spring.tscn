@@ -1,0 +1,107 @@
+[gd_scene load_steps=12 format=3 uid="uid://dhx6m7q3kdvuf"]
+
+[ext_resource type="Script" path="res://features/world/spring/Spring.cs" id="1_5y445"]
+[ext_resource type="Texture2D" uid="uid://cag0cp3drgrl8" path="res://features/world/spring/assets/Spring.png" id="1_j56jd"]
+[ext_resource type="AudioStream" uid="uid://baf8f2v8koxgy" path="res://common/assets/sfx/spring.wav" id="2_i50o8"]
+[ext_resource type="Script" path="res://features/square/components/impulse_component/ImpulseComponent.cs" id="3_qli3y"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_e0kqx"]
+size = Vector2(896, 85.3334)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_0yob2"]
+atlas = ExtResource("1_j56jd")
+region = Rect2(4096, 0, 1024, 1024)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_abftu"]
+atlas = ExtResource("1_j56jd")
+region = Rect2(3072, 0, 1024, 1024)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_jbbqs"]
+atlas = ExtResource("1_j56jd")
+region = Rect2(2048, 0, 1024, 1024)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_jl3bu"]
+atlas = ExtResource("1_j56jd")
+region = Rect2(1024, 0, 1024, 1024)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_y6b0l"]
+atlas = ExtResource("1_j56jd")
+region = Rect2(0, 0, 1024, 1024)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_q2ug0"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_0yob2")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_abftu")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_jbbqs")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_jl3bu")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_y6b0l")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_jbbqs")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_jl3bu")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_y6b0l")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_jl3bu")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_jbbqs")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_abftu")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_0yob2")
+}],
+"loop": false,
+"name": &"Spring",
+"speed": 22.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_0yob2")
+}],
+"loop": true,
+"name": &"default",
+"speed": 5.0
+}]
+
+[node name="Spring" type="Node2D" node_paths=PackedStringArray("AnimatedSprite2D")]
+scale = Vector2(0.15, 0.15)
+script = ExtResource("1_5y445")
+AnimatedSprite2D = NodePath("AnimatedSprite2D")
+SpringSound = ExtResource("2_i50o8")
+
+[node name="Area2D" type="Area2D" parent="."]
+collision_mask = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D"]
+position = Vector2(0, 469.333)
+shape = SubResource("RectangleShape2D_e0kqx")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+sprite_frames = SubResource("SpriteFrames_q2ug0")
+metadata/_edit_group_ = true
+
+[node name="ImpulseComponent" type="Node" parent="." node_paths=PackedStringArray("ImpulseArea")]
+script = ExtResource("3_qli3y")
+ImpulseArea = NodePath("../Area2D")
+LaunchDirection = Vector2(0, -1)
+LaunchSpeed = 1500.0
+VelocityOverrideDuration = 0.1
+
+[connection signal="Spring" from="ImpulseComponent" to="." method="onSpring"]

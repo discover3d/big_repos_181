@@ -1,0 +1,8 @@
+[gd_scene load_steps=3 format=3 uid="uid://cwl86ixq6ulxm"]
+
+[ext_resource type="Script" path="res://common/services/AutoLoad.cs" id="1_rqraf"]
+[ext_resource type="PackedScene" uid="uid://c81aw5sw8uhu" path="res://services/MasterAudioService/MasterAudioService.tscn" id="2_ya57c"]
+
+[node name="AutoLoad" type="Node"]
+script = ExtResource("1_rqraf")
+MasterAudioServiceScene = ExtResource("2_ya57c")

@@ -1,0 +1,47 @@
+[gd_scene load_steps=11 format=3 uid="uid://b116tofv5oxdl"]
+
+[ext_resource type="Script" path="res://features/square/scripts/WarpySquare.cs" id="1_0p1bj"]
+[ext_resource type="Texture2D" uid="uid://cbmxlv1qjnj10" path="res://features/square/assets/warpy_square.png" id="1_yeqee"]
+[ext_resource type="AudioStream" uid="uid://cki85o1gskgqx" path="res://common/assets/sfx/jump.wav" id="2_4wnqq"]
+[ext_resource type="PackedScene" uid="uid://bsf1o8tqmg5a8" path="res://features/square/components/velocity_component/velocity_component.tscn" id="2_qa0sv"]
+[ext_resource type="AudioStream" uid="uid://dxoxbk1rgym0x" path="res://common/assets/sfx/land.wav" id="3_5jp27"]
+[ext_resource type="PackedScene" uid="uid://dq6brrvpwbk56" path="res://features/square/components/player_movement_component/basic_player_movement_component.tscn" id="3_wnh42"]
+[ext_resource type="PackedScene" uid="uid://dm00l8q4yfw2p" path="res://features/square/components/portal_placer_component/portal_placer_component.tscn" id="6_adokf"]
+[ext_resource type="PackedScene" uid="uid://did738pd1h12k" path="res://features/world/portal/portal.tscn" id="6_o0joj"]
+[ext_resource type="PackedScene" uid="uid://dpypk8jx5p2ac" path="res://features/square/components/rotation_component/rotation_component.tscn" id="7_0mkqn"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_ymdti"]
+radius = 47.8539
+
+[node name="warpy_square" type="CharacterBody2D" node_paths=PackedStringArray("Camera2D", "BasicPlayerMovementComponent", "RotationComponent", "VelocityComponent", "PortalPlacerComponent")]
+collision_layer = 258
+collision_mask = 257
+script = ExtResource("1_0p1bj")
+Camera2D = NodePath("Camera2D")
+BasicPlayerMovementComponent = NodePath("basic_player_movement_component")
+RotationComponent = NodePath("rotation_component")
+VelocityComponent = NodePath("velocity_component")
+PortalPlacerComponent = NodePath("portal_placer_component")
+JumpSound = ExtResource("2_4wnqq")
+LandSound = ExtResource("3_5jp27")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+scale = Vector2(0.1, 0.1)
+texture = ExtResource("1_yeqee")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("CircleShape2D_ymdti")
+
+[node name="Camera2D" type="Camera2D" parent="."]
+
+[node name="velocity_component" parent="." instance=ExtResource("2_qa0sv")]
+
+[node name="basic_player_movement_component" parent="." node_paths=PackedStringArray("VelocityComponent", "Player") instance=ExtResource("3_wnh42")]
+VelocityComponent = NodePath("../velocity_component")
+Player = NodePath("..")
+
+[node name="portal_placer_component" parent="." instance=ExtResource("6_adokf")]
+PortalScene = ExtResource("6_o0joj")
+
+[node name="rotation_component" parent="." node_paths=PackedStringArray("AppliesTo") instance=ExtResource("7_0mkqn")]
+AppliesTo = NodePath("..")

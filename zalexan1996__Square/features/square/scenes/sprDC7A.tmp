@@ -1,0 +1,152 @@
+[gd_scene load_steps=19 format=3 uid="uid://bej0uiw45gfm8"]
+
+[ext_resource type="Texture2D" uid="uid://dgth4fqhphr6j" path="res://features/square/assets/springy_square.png" id="1_5gx00"]
+[ext_resource type="Script" path="res://features/square/scripts/SpringySquare.cs" id="1_osks4"]
+[ext_resource type="Script" path="res://features/square/scenes/ImpulseComponent.cs" id="3_wkkup"]
+[ext_resource type="PackedScene" uid="uid://bsf1o8tqmg5a8" path="res://features/square/components/velocity_component/velocity_component.tscn" id="4_el4hu"]
+[ext_resource type="PackedScene" uid="uid://dq6brrvpwbk56" path="res://features/square/components/player_movement_component/basic_player_movement_component.tscn" id="5_b2u43"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_mitng"]
+radius = 51.0392
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_inetc"]
+atlas = ExtResource("1_5gx00")
+region = Rect2(0, 0, 1024, 1024)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_wf5w8"]
+atlas = ExtResource("1_5gx00")
+region = Rect2(0, 0, 1024, 1024)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_8natn"]
+atlas = ExtResource("1_5gx00")
+region = Rect2(1024, 0, 1024, 1024)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_5pmge"]
+atlas = ExtResource("1_5gx00")
+region = Rect2(2048, 0, 1024, 1024)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_wrg81"]
+atlas = ExtResource("1_5gx00")
+region = Rect2(3072, 0, 1024, 1024)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_j2vlf"]
+atlas = ExtResource("1_5gx00")
+region = Rect2(4096, 0, 1024, 1024)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_xwtc4"]
+atlas = ExtResource("1_5gx00")
+region = Rect2(5120, 0, 1024, 1024)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_6g532"]
+atlas = ExtResource("1_5gx00")
+region = Rect2(6144, 0, 1024, 1024)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_h7bm1"]
+atlas = ExtResource("1_5gx00")
+region = Rect2(7168, 0, 1024, 1024)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_cxkyg"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_inetc")
+}],
+"loop": true,
+"name": &"default",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_wf5w8")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_8natn")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_5pmge")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_wrg81")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_j2vlf")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_xwtc4")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_6g532")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_h7bm1")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_xwtc4")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_wrg81")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_8natn")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_wf5w8")
+}],
+"loop": true,
+"name": &"spring",
+"speed": 24.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_3l2c6"]
+size = Vector2(1084, 180)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_f4b87"]
+size = Vector2(1027, 144)
+
+[node name="springy_square" type="CharacterBody2D" node_paths=PackedStringArray("AnimatedSprite2D", "Camera2D", "SpringArea", "LaunchArea", "BasicPlayerMovementComponent", "VelocityComponent")]
+collision_layer = 130
+collision_mask = 129
+script = ExtResource("1_osks4")
+AnimatedSprite2D = NodePath("AnimatedSprite2D")
+Camera2D = NodePath("Camera2D")
+SpringArea = NodePath("AnimatedSprite2D/SpringArea")
+LaunchArea = NodePath("AnimatedSprite2D/LaunchArea")
+BasicPlayerMovementComponent = NodePath("basic_player_movement_component")
+VelocityComponent = NodePath("velocity_component")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("CircleShape2D_mitng")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+scale = Vector2(0.1, 0.1)
+sprite_frames = SubResource("SpriteFrames_cxkyg")
+animation = &"spring"
+
+[node name="SpringArea" type="Area2D" parent="AnimatedSprite2D"]
+collision_layer = 0
+collision_mask = 928
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="AnimatedSprite2D/SpringArea"]
+position = Vector2(0, -390)
+shape = SubResource("RectangleShape2D_3l2c6")
+
+[node name="LaunchArea" type="Area2D" parent="AnimatedSprite2D"]
+collision_layer = 0
+collision_mask = 928
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="AnimatedSprite2D/LaunchArea"]
+position = Vector2(-2.5, 424)
+shape = SubResource("RectangleShape2D_f4b87")
+
+[node name="ImpulseComponent" type="Node" parent="."]
+script = ExtResource("3_wkkup")
+
+[node name="velocity_component" parent="." instance=ExtResource("4_el4hu")]
+
+[node name="basic_player_movement_component" parent="." node_paths=PackedStringArray("VelocityComponent", "Player") instance=ExtResource("5_b2u43")]
+VelocityComponent = NodePath("../velocity_component")
+Player = NodePath("..")
+
+[node name="Camera2D" type="Camera2D" parent="."]
+
+[connection signal="body_entered" from="AnimatedSprite2D/SpringArea" to="." method="_on_spring_area_body_entered"]

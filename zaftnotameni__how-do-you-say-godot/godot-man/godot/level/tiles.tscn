@@ -1,0 +1,66 @@
+[gd_scene load_steps=12 format=3 uid="uid://bfbqs23g4juqx"]
+
+[ext_resource type="Texture2D" uid="uid://cftvtjpfu24vc" path="res://art/tiles.png" id="1_gahhw"]
+[ext_resource type="Material" uid="uid://b43ns7xomg7ur" path="res://godot/level/tile_background_material.tres" id="2_dpcif"]
+[ext_resource type="Texture2D" uid="uid://dmj83k81excvk" path="res://art/background_tiles.png" id="2_iecor"]
+[ext_resource type="Texture2D" uid="uid://bc6y85hte0i1m" path="res://art/indestructible_tiles.png" id="3_4gh2c"]
+[ext_resource type="PackedScene" path="res://godot/level/destructible_tile.tscn" id="4_1hpd5"]
+[ext_resource type="Script" path="res://godot/level/tiles.gd" id="6_5gw83"]
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_smc1c"]
+texture = ExtResource("1_gahhw")
+texture_region_size = Vector2i(32, 32)
+0:0/0 = 0
+0:0/0/physics_layer_0/linear_velocity = Vector2(0, 0)
+0:0/0/physics_layer_0/angular_velocity = 0.0
+0:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-16, -16, 16, -16, 16, 16, -16, 16)
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_u7xub"]
+texture = ExtResource("2_iecor")
+texture_region_size = Vector2i(32, 32)
+0:0/0 = 0
+0:0/0/material = ExtResource("2_dpcif")
+0:0/0/physics_layer_0/linear_velocity = Vector2(0, 0)
+0:0/0/physics_layer_0/angular_velocity = 0.0
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_v7l4i"]
+texture = ExtResource("3_4gh2c")
+texture_region_size = Vector2i(32, 32)
+0:0/0 = 0
+0:0/0/physics_layer_0/linear_velocity = Vector2(0, 0)
+0:0/0/physics_layer_0/angular_velocity = 0.0
+0:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-16, -16, 16, -16, 16, 16, -16, 16)
+
+[sub_resource type="TileSetScenesCollectionSource" id="TileSetScenesCollectionSource_yxg68"]
+resource_name = "tiles_being_destroyed"
+scenes/1/scene = ExtResource("4_1hpd5")
+
+[sub_resource type="TileSet" id="TileSet_dwgh2"]
+tile_size = Vector2i(32, 32)
+physics_layer_0/collision_layer = 3
+physics_layer_0/collision_mask = 0
+sources/0 = SubResource("TileSetAtlasSource_smc1c")
+sources/1 = SubResource("TileSetAtlasSource_u7xub")
+sources/2 = SubResource("TileSetAtlasSource_v7l4i")
+sources/3 = SubResource("TileSetScenesCollectionSource_yxg68")
+
+[node name="tiles" type="TileMap"]
+tile_set = SubResource("TileSet_dwgh2")
+cell_quadrant_size = 32
+format = 2
+layer_0/name = "background"
+layer_1/name = "foreground_static"
+layer_1/enabled = true
+layer_1/modulate = Color(1, 1, 1, 1)
+layer_1/y_sort_enabled = false
+layer_1/y_sort_origin = 0
+layer_1/z_index = 0
+layer_1/tile_data = PackedInt32Array()
+layer_2/name = "foreground_destructible"
+layer_2/enabled = true
+layer_2/modulate = Color(1, 1, 1, 1)
+layer_2/y_sort_enabled = false
+layer_2/y_sort_origin = 0
+layer_2/z_index = 0
+layer_2/tile_data = PackedInt32Array()
+script = ExtResource("6_5gw83")

@@ -1,0 +1,14 @@
+[gd_scene load_steps=3 format=3 uid="uid://cifgkp8ab2265"]
+
+[ext_resource type="Script" path="res://features/square/components/damage_components/HitboxComponent.cs" id="1_bln8s"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_yh1kk"]
+size = Vector2(181, 181)
+
+[node name="hitbox_component" type="Area2D"]
+collision_layer = 16
+collision_mask = 16
+script = ExtResource("1_bln8s")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("RectangleShape2D_yh1kk")

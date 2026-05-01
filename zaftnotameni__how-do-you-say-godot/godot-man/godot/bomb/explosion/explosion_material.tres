@@ -1,0 +1,74 @@
+[gd_resource type="ShaderMaterial" load_steps=18 format=3 uid="uid://kqkyx8e4mxml"]
+
+[ext_resource type="Shader" path="res://godot/bomb/explosion/explosion.gdshader" id="1_iubts"]
+
+[sub_resource type="Gradient" id="Gradient_nn4ax"]
+offsets = PackedFloat32Array(0)
+colors = PackedColorArray(0.84956, 3.29696e-06, 1.54018e-06, 1)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_e38sq"]
+gradient = SubResource("Gradient_nn4ax")
+
+[sub_resource type="Gradient" id="Gradient_53tlv"]
+offsets = PackedFloat32Array(0)
+colors = PackedColorArray(0.933333, 0.921569, 0, 1)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_75iuk"]
+gradient = SubResource("Gradient_53tlv")
+
+[sub_resource type="Gradient" id="Gradient_3vmq8"]
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_ka2qv"]
+noise_type = 0
+fractal_gain = 0.67
+fractal_weighted_strength = 0.58
+fractal_ping_pong_strength = 1.0
+
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_nhwds"]
+seamless = true
+color_ramp = SubResource("Gradient_3vmq8")
+noise = SubResource("FastNoiseLite_ka2qv")
+
+[sub_resource type="Gradient" id="Gradient_2jvkq"]
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_or5hv"]
+noise_type = 0
+fractal_type = 3
+fractal_octaves = 3
+fractal_gain = 0.1
+fractal_weighted_strength = 0.1
+fractal_ping_pong_strength = 0.5
+domain_warp_fractal_octaves = 7
+
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_4jnlh"]
+seamless = true
+color_ramp = SubResource("Gradient_2jvkq")
+noise = SubResource("FastNoiseLite_or5hv")
+
+[sub_resource type="Gradient" id="Gradient_swkk7"]
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_gt4b4"]
+noise_type = 2
+
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_bw5hh"]
+seamless = true
+color_ramp = SubResource("Gradient_swkk7")
+noise = SubResource("FastNoiseLite_gt4b4")
+
+[sub_resource type="Gradient" id="Gradient_ls0u5"]
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_8lxmp"]
+
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_42xmu"]
+seamless = true
+color_ramp = SubResource("Gradient_ls0u5")
+noise = SubResource("FastNoiseLite_8lxmp")
+
+[resource]
+shader = ExtResource("1_iubts")
+shader_parameter/color1 = SubResource("GradientTexture1D_e38sq")
+shader_parameter/color2 = SubResource("GradientTexture1D_75iuk")
+shader_parameter/noise_r = SubResource("NoiseTexture2D_42xmu")
+shader_parameter/noise_g = SubResource("NoiseTexture2D_bw5hh")
+shader_parameter/noise_b = SubResource("NoiseTexture2D_4jnlh")
+shader_parameter/noise_a = SubResource("NoiseTexture2D_nhwds")

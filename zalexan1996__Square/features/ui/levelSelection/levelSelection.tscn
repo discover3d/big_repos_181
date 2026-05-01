@@ -1,0 +1,78 @@
+[gd_scene load_steps=5 format=3 uid="uid://cr8s3numrehod"]
+
+[ext_resource type="Script" path="res://features/ui/levelSelection/LevelSelection.cs" id="1_j5ckx"]
+[ext_resource type="PackedScene" uid="uid://cc4vnfj04gd0w" path="res://features/ui/levelSelection/levelButton.tscn" id="2_eaun4"]
+[ext_resource type="Texture2D" uid="uid://ckg1auxld1iu2" path="res://features/world/Manilla.png" id="2_jtxnx"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_yn41w"]
+font_size = 66
+
+[node name="LevelSelection" type="Control" node_paths=PackedStringArray("GridContainer")]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_j5ckx")
+LevelButtonScene = ExtResource("2_eaun4")
+GridContainer = NodePath("GridContainer")
+
+[node name="BG" type="TextureRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("2_jtxnx")
+expand_mode = 1
+stretch_mode = 1
+
+[node name="Label" type="Label" parent="."]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -235.5
+offset_right = 235.5
+offset_bottom = 94.0
+grow_horizontal = 2
+text = "Level Selection"
+label_settings = SubResource("LabelSettings_yn41w")
+
+[node name="GridContainer" type="GridContainer" parent="."]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -160.0
+offset_top = -289.5
+offset_right = 178.0
+offset_bottom = 289.5
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/h_separation = 6
+theme_override_constants/v_separation = 6
+columns = 4
+
+[node name="BackButton" type="Button" parent="."]
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -39.5
+offset_top = -143.0
+offset_right = 39.5
+offset_bottom = -91.0
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_font_sizes/font_size = 31
+text = "Back"
+
+[connection signal="mouse_entered" from="BackButton" to="." method="onHover"]
+[connection signal="pressed" from="BackButton" to="." method="onBackPressed"]

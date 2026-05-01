@@ -1,0 +1,8 @@
+[gd_scene load_steps=2 format=3 uid="uid://csu4a2pyjw0pm"]
+
+[ext_resource type="Script" path="res://scenes/hearts.gd" id="1_pnmtt"]
+
+[node name="Hearts" type="HBoxContainer"]
+layout_direction = 3
+theme_override_constants/separation = 2
+script = ExtResource("1_pnmtt")

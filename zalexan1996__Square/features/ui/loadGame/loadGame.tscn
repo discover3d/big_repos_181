@@ -1,0 +1,127 @@
+[gd_scene load_steps=5 format=3 uid="uid://3xkvtiqfxa20"]
+
+[ext_resource type="Texture2D" uid="uid://ckg1auxld1iu2" path="res://features/world/Manilla.png" id="1_hn8gt"]
+[ext_resource type="Script" path="res://features/ui/loadGame/LoadGame.cs" id="1_sbiar"]
+[ext_resource type="Texture2D" uid="uid://iv4s8ff8bmrj" path="res://features/ui/TrashCan.png" id="2_sm2c7"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_cdulu"]
+font_size = 71
+
+[node name="loadGame" type="Control" node_paths=PackedStringArray("Slot1Button", "Slot2Button", "Slot3Button")]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_sbiar")
+Slot1Button = NodePath("VBoxContainer/HBoxContainer/Slot1Button")
+Slot2Button = NodePath("VBoxContainer/HBoxContainer2/Slot2Button")
+Slot3Button = NodePath("VBoxContainer/HBoxContainer3/Slot3Button")
+
+[node name="BG" type="TextureRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("1_hn8gt")
+expand_mode = 1
+stretch_mode = 1
+
+[node name="Title" type="Label" parent="."]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -44.0
+offset_top = 20.02
+offset_right = 44.0
+offset_bottom = 46.02
+grow_horizontal = 2
+text = "Load Game
+"
+label_settings = SubResource("LabelSettings_cdulu")
+horizontal_alignment = 1
+
+[node name="VBoxContainer" type="VBoxContainer" parent="."]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -30.5
+offset_top = -50.5
+offset_right = 30.5
+offset_bottom = 50.5
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="HBoxContainer" type="HBoxContainer" parent="VBoxContainer"]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="VBoxContainer/HBoxContainer"]
+layout_mode = 2
+text = "Slot 1:"
+
+[node name="Slot1Button" type="Button" parent="VBoxContainer/HBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "EMPTY"
+
+[node name="Slot1DeleteButton" type="Button" parent="VBoxContainer/HBoxContainer"]
+layout_mode = 2
+icon = ExtResource("2_sm2c7")
+
+[node name="HBoxContainer2" type="HBoxContainer" parent="VBoxContainer"]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="VBoxContainer/HBoxContainer2"]
+layout_mode = 2
+text = "Slot 2:"
+
+[node name="Slot2Button" type="Button" parent="VBoxContainer/HBoxContainer2"]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "EMPTY"
+
+[node name="Slot2DeleteButton" type="Button" parent="VBoxContainer/HBoxContainer2"]
+layout_mode = 2
+icon = ExtResource("2_sm2c7")
+
+[node name="HBoxContainer3" type="HBoxContainer" parent="VBoxContainer"]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="VBoxContainer/HBoxContainer3"]
+layout_mode = 2
+text = "Slot 3:"
+
+[node name="Slot3Button" type="Button" parent="VBoxContainer/HBoxContainer3"]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "EMPTY"
+
+[node name="Slot3DeleteButton" type="Button" parent="VBoxContainer/HBoxContainer3"]
+layout_mode = 2
+icon = ExtResource("2_sm2c7")
+
+[node name="BackButton" type="Button" parent="VBoxContainer"]
+layout_mode = 2
+text = "Back"
+
+[connection signal="mouse_entered" from="VBoxContainer/HBoxContainer/Slot1Button" to="." method="onHover"]
+[connection signal="pressed" from="VBoxContainer/HBoxContainer/Slot1Button" to="." method="onSlot1Pressed"]
+[connection signal="mouse_entered" from="VBoxContainer/HBoxContainer/Slot1DeleteButton" to="." method="onHover"]
+[connection signal="pressed" from="VBoxContainer/HBoxContainer/Slot1DeleteButton" to="." method="onSlot1DeletePressed"]
+[connection signal="mouse_entered" from="VBoxContainer/HBoxContainer2/Slot2Button" to="." method="onHover"]
+[connection signal="pressed" from="VBoxContainer/HBoxContainer2/Slot2Button" to="." method="onSlot2Pressed"]
+[connection signal="mouse_entered" from="VBoxContainer/HBoxContainer2/Slot2DeleteButton" to="." method="onHover"]
+[connection signal="pressed" from="VBoxContainer/HBoxContainer2/Slot2DeleteButton" to="." method="onSlot2DeletePressed"]
+[connection signal="mouse_entered" from="VBoxContainer/HBoxContainer3/Slot3Button" to="." method="onHover"]
+[connection signal="pressed" from="VBoxContainer/HBoxContainer3/Slot3Button" to="." method="onSlot3Pressed"]
+[connection signal="mouse_entered" from="VBoxContainer/HBoxContainer3/Slot3DeleteButton" to="." method="onHover"]
+[connection signal="pressed" from="VBoxContainer/HBoxContainer3/Slot3DeleteButton" to="." method="onSlot3DeletePressed"]
+[connection signal="mouse_entered" from="VBoxContainer/BackButton" to="." method="onHover"]
+[connection signal="pressed" from="VBoxContainer/BackButton" to="." method="onBackPressed"]

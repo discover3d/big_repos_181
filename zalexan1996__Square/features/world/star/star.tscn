@@ -1,0 +1,23 @@
+[gd_scene load_steps=5 format=3 uid="uid://cpdtkw4stxf0w"]
+
+[ext_resource type="Script" path="res://features/world/star/Star.cs" id="1_y47g8"]
+[ext_resource type="Texture2D" uid="uid://ccso2s4nbhb0q" path="res://features/world/star/Star.png" id="2_irahk"]
+[ext_resource type="PackedScene" uid="uid://dpypk8jx5p2ac" path="res://features/square/components/rotation_component/rotation_component.tscn" id="3_u5t0g"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_ttafa"]
+radius = 425.199
+
+[node name="Star" type="Area2D"]
+collision_layer = 4
+collision_mask = 0
+script = ExtResource("1_y47g8")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+scale = Vector2(0.05, 0.05)
+shape = SubResource("CircleShape2D_ttafa")
+
+[node name="Star" type="Sprite2D" parent="CollisionShape2D"]
+texture = ExtResource("2_irahk")
+
+[node name="rotation_component" parent="." node_paths=PackedStringArray("AppliesTo") instance=ExtResource("3_u5t0g")]
+AppliesTo = NodePath("../CollisionShape2D")

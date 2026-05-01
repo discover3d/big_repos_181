@@ -1,0 +1,37 @@
+[gd_scene load_steps=9 format=3 uid="uid://b1d5g2ebwgj7s"]
+
+[ext_resource type="Script" path="res://features/world/laser/Laser.cs" id="1_2pv6y"]
+[ext_resource type="Script" path="res://features/world/button/scripts/ButtonInteractionComponent.cs" id="1_pfltt"]
+[ext_resource type="Texture2D" uid="uid://v8adh77x77tw" path="res://features/world/laser/assets/blue_laser.png" id="3_70kw7"]
+[ext_resource type="Texture2D" uid="uid://dw61ff0ntfi2p" path="res://features/world/laser/assets/red_laser.png" id="3_nshhi"]
+[ext_resource type="Texture2D" uid="uid://bwwksoc5btnkl" path="res://features/world/laser/assets/purple_laser.png" id="4_xi15g"]
+[ext_resource type="Texture2D" uid="uid://dhrlmquii0ky3" path="res://features/world/laser/assets/green_laser.png" id="5_yxsfw"]
+[ext_resource type="Texture2D" uid="uid://rr5xxyjx8o05" path="res://features/world/laser/assets/off_laser.png" id="6_sxedj"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_qs1b4"]
+size = Vector2(6, 493)
+
+[node name="Laser" type="StaticBody2D" node_paths=PackedStringArray("LaserCollisionShape", "LaserSprite")]
+collision_layer = 32
+collision_mask = 32
+script = ExtResource("1_2pv6y")
+RedTexture = ExtResource("3_nshhi")
+BlueTexture = ExtResource("3_70kw7")
+PurpleTexture = ExtResource("4_xi15g")
+GreenTexture = ExtResource("5_yxsfw")
+OffTexture = ExtResource("6_sxedj")
+LaserCollisionShape = NodePath("CollisionShape2D")
+LaserSprite = NodePath("Sprite2D")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(0, 263)
+shape = SubResource("RectangleShape2D_qs1b4")
+
+[node name="ButtonInteraction" type="Node" parent="."]
+script = ExtResource("1_pfltt")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+position = Vector2(0, 256)
+texture = ExtResource("3_nshhi")
+
+[connection signal="Interacted" from="ButtonInteraction" to="." method="onButtonInteract"]

@@ -1,0 +1,17 @@
+[gd_scene load_steps=5 format=3 uid="uid://dx5qnuyg0uuah"]
+
+[ext_resource type="Script" path="res://common/game.cs" id="1_cxqoo"]
+[ext_resource type="PackedScene" uid="uid://ddx1mgeb1cakj" path="res://features/ui/UI.tscn" id="2_tj30k"]
+[ext_resource type="PackedScene" uid="uid://fws26dyeo2qs" path="res://levels/level.tscn" id="3_nkwnf"]
+[ext_resource type="AudioStream" uid="uid://src2o5d1lh5y" path="res://common/assets/happy-days.wav" id="4_8dpeh"]
+
+[node name="game" type="Node2D" node_paths=PackedStringArray("AudioStreamPlayer")]
+script = ExtResource("1_cxqoo")
+UiScene = ExtResource("2_tj30k")
+LevelScene = ExtResource("3_nkwnf")
+IntroMusic = ExtResource("4_8dpeh")
+GameMusic = ExtResource("4_8dpeh")
+AudioStreamPlayer = NodePath("AudioStreamPlayer")
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="."]
+volume_db = -31.273

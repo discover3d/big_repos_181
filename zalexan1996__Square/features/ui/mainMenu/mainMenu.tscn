@@ -1,0 +1,122 @@
+[gd_scene load_steps=11 format=3 uid="uid://c3kghng4ikd7i"]
+
+[ext_resource type="Texture2D" uid="uid://ckg1auxld1iu2" path="res://features/world/Manilla.png" id="1_5n6si"]
+[ext_resource type="Script" path="res://features/ui/mainMenu/MainMenu.cs" id="1_mwx16"]
+[ext_resource type="TileSet" uid="uid://dfta181vqs6jp" path="res://features/world/tileSets/platform.tres" id="3_545r5"]
+[ext_resource type="Texture2D" uid="uid://cbl0o0cx33px4" path="res://features/ui/mainMenu/assets/Star1.png" id="4_bwas7"]
+[ext_resource type="Texture2D" uid="uid://cxxcusv7y4snq" path="res://features/ui/mainMenu/assets/Star2.png" id="5_usts7"]
+[ext_resource type="Texture2D" uid="uid://6yeqjg534ov6" path="res://features/ui/mainMenu/assets/Swirl1.png" id="6_e5rtd"]
+[ext_resource type="Texture2D" uid="uid://dqx8wl6c8y81d" path="res://features/ui/mainMenu/assets/Swirl2.png" id="7_s0r37"]
+[ext_resource type="PackedScene" uid="uid://dkeskjr7rkkeg" path="res://features/world/endZone/endZone.tscn" id="8_fof2r"]
+[ext_resource type="Texture2D" uid="uid://bt4dhfdru1mxx" path="res://features/square/assets/breaky_square.png" id="9_tnmb4"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_6vgpr"]
+font_size = 101
+
+[node name="MainMenu" type="Control" node_paths=PackedStringArray("Star1", "Star2", "Swirl1", "Swirl2")]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_mwx16")
+Star1 = NodePath("Star1")
+Star2 = NodePath("Star2")
+Swirl1 = NodePath("Swirl1")
+Swirl2 = NodePath("Swirl2")
+
+[node name="BG" type="TextureRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("1_5n6si")
+expand_mode = 1
+stretch_mode = 1
+
+[node name="Title" type="Label" parent="."]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -383.5
+offset_top = -174.0
+offset_right = 383.5
+offset_bottom = -32.9999
+grow_horizontal = 2
+grow_vertical = 2
+text = "Life as a Square"
+label_settings = SubResource("LabelSettings_6vgpr")
+
+[node name="TileMap" type="TileMap" parent="."]
+tile_set = ExtResource("3_545r5")
+format = 2
+layer_0/tile_data = PackedInt32Array(589824, 1, 1, 655360, 1, 1, 720896, 1, 1, 589825, 65537, 1, 589826, 131073, 1, 589827, 1, 0, 589828, 65537, 0, 589829, 65537, 0, 589830, 65537, 0, 589831, 65537, 0, 589832, 65537, 0, 589833, 65537, 0, 589834, 65537, 0, 589835, 65537, 0, 589836, 65537, 0, 589837, 65537, 0, 589838, 65537, 0, 589839, 65537, 0, 589840, 65537, 0, 589841, 65537, 0, 655377, 65537, 1, 655376, 65537, 1, 655375, 65537, 1, 655374, 65537, 1, 655373, 65537, 1, 655372, 65537, 1, 655371, 65537, 1, 655370, 65537, 1, 720905, 65537, 2, 720904, 65537, 2, 720903, 65537, 2, 720902, 65537, 2, 720901, 65537, 2, 720900, 65537, 2, 655364, 65537, 1, 655363, 1, 1, 655362, 131073, 1, 655361, 65537, 1, 655365, 65537, 1, 655366, 65537, 1, 655367, 65537, 1, 655368, 65537, 1, 655369, 65537, 1, 720897, 65537, 1, 720898, 131073, 1, 720899, 1, 2, 720906, 65537, 2, 720907, 65537, 2, 720908, 65537, 2, 720909, 65537, 2, 720910, 65537, 2, 720911, 65537, 2, 720912, 65537, 2, 720913, 65537, 2, 393216, 1, 0, 458752, 1, 1, 524288, 1, 1, 393217, 65537, 0, 458753, 65537, 1, 524289, 65537, 1, 393218, 131073, 0, 458754, 131073, 1, 524290, 131073, 1, 589842, 131073, 0, 655378, 131073, 1, 720914, 131073, 2, 786432, 1, 1, 786433, 65537, 1, 786434, 131073, 1, 851968, 1, 1, 851969, 65537, 1, 851970, 131073, 1, 917504, 1, 1, 917505, 65537, 1, 917506, 131073, 1, 983040, 1, 1, 983041, 65537, 1, 983042, 131073, 1, 1048576, 1, 1, 1048577, 65537, 1, 1048578, 131073, 1, 1114112, 1, 1, 1114113, 65537, 1, 1114114, 131073, 1, 1179648, 1, 1, 1179649, 65537, 1, 1179650, 131073, 1, 1245184, 1, 1, 1245185, 65537, 1, 1245186, 131073, 1, 1310720, 1, 2, 1310721, 65537, 2, 1310722, 131073, 2, 1376280, 1, 2, 1376281, 65537, 2, 1376282, 131073, 2, 1310744, 1, 1, 1310745, 65537, 1, 1310746, 131073, 1, 1245208, 1, 1, 1245209, 65537, 1, 1245210, 131073, 1, 1179672, 1, 1, 1179673, 65537, 1, 1179674, 131073, 1, 1114136, 1, 1, 1114137, 65537, 1, 1114138, 131073, 1, 1048600, 1, 1, 1048601, 65537, 1, 1048602, 131073, 1, 983064, 1, 1, 983065, 65537, 1, 983066, 131073, 1, 917528, 1, 1, 917529, 65537, 1, 917530, 131073, 1, 851992, 1, 1, 851993, 65537, 1, 851994, 131073, 1, 786456, 1, 1, 786457, 65537, 1, 786458, 131073, 1, 720920, 1, 1, 720921, 65537, 1, 720922, 131073, 1, 655384, 1, 1, 655385, 65537, 1, 655386, 131073, 1, 589848, 1, 1, 589849, 65537, 1, 589850, 131073, 1, 524312, 1, 1, 524313, 65537, 1, 524314, 131073, 1, 458776, 1, 1, 458777, 65537, 1, 458778, 131073, 1, 393240, 1, 1, 393241, 65537, 1, 393242, 131073, 1, 327704, 1, 1, 327705, 65537, 1, 327706, 131073, 1, 262168, 1, 1, 262169, 65537, 1, 262170, 131073, 1, 196632, 1, 1, 196633, 65537, 1, 196634, 131073, 1, 131096, 1, 1, 131097, 65537, 1, 131098, 131073, 1, 65560, 1, 1, 65561, 65537, 1, 65562, 131073, 1, 24, 1, 0, 25, 65537, 0, 26, 131073, 0)
+
+[node name="Star1" type="Sprite2D" parent="."]
+position = Vector2(1377, 593)
+scale = Vector2(0.1, 0.1)
+texture = ExtResource("4_bwas7")
+metadata/_edit_group_ = true
+
+[node name="Star2" type="Sprite2D" parent="."]
+position = Vector2(103, 161)
+scale = Vector2(0.1, 0.1)
+texture = ExtResource("5_usts7")
+
+[node name="Swirl1" type="Sprite2D" parent="."]
+position = Vector2(777, 75)
+scale = Vector2(0.1, 0.1)
+texture = ExtResource("6_e5rtd")
+
+[node name="Swirl2" type="Sprite2D" parent="."]
+position = Vector2(296, 836)
+scale = Vector2(0.1, 0.1)
+texture = ExtResource("7_s0r37")
+
+[node name="endZone" parent="." instance=ExtResource("8_fof2r")]
+position = Vector2(1061, 493)
+scale = Vector2(0.1, 0.1)
+
+[node name="Square" type="Sprite2D" parent="."]
+position = Vector2(254, 531)
+scale = Vector2(0.1, 0.1)
+texture = ExtResource("9_tnmb4")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="."]
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -66.5
+offset_top = -247.14
+offset_right = 66.5
+offset_bottom = -99.14
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_constants/separation = 10
+
+[node name="Begin" type="Button" parent="VBoxContainer"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 32
+text = "Begin
+"
+
+[node name="Quit" type="Button" parent="VBoxContainer"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 32
+text = "Quit
+"
+
+[connection signal="button_down" from="VBoxContainer/Begin" to="." method="onClick"]
+[connection signal="mouse_entered" from="VBoxContainer/Begin" to="." method="onHover"]
+[connection signal="pressed" from="VBoxContainer/Begin" to="." method="onBeginPressed"]
+[connection signal="mouse_entered" from="VBoxContainer/Quit" to="." method="onHover"]
+[connection signal="pressed" from="VBoxContainer/Quit" to="." method="onQuitPressed"]

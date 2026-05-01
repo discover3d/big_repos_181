@@ -1,0 +1,63 @@
+[gd_scene load_steps=4 format=3 uid="uid://cymc551oh2257"]
+
+[ext_resource type="Texture2D" uid="uid://ckg1auxld1iu2" path="res://features/world/Manilla.png" id="1_go62f"]
+[ext_resource type="Script" path="res://features/ui/beatGame/BeatGame.cs" id="1_wkiue"]
+[ext_resource type="PackedScene" uid="uid://ddx1mgeb1cakj" path="res://features/ui/UI.tscn" id="2_3f8og"]
+
+[node name="beatGame" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_wkiue")
+UiScene = ExtResource("2_3f8og")
+
+[node name="BG" type="TextureRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("1_go62f")
+expand_mode = 1
+stretch_mode = 1
+
+[node name="Label" type="Label" parent="."]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -73.0
+offset_top = -26.0
+offset_right = 73.0
+offset_bottom = 26.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_font_sizes/font_size = 76
+text = "Congratulations
+You beat the game"
+horizontal_alignment = 1
+
+[node name="Button" type="Button" parent="."]
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -67.5
+offset_top = -167.575
+offset_right = 67.5
+offset_bottom = -62.5748
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_font_sizes/font_size = 71
+text = "Exit"
+
+[connection signal="mouse_entered" from="Button" to="." method="onHover"]
+[connection signal="pressed" from="Button" to="." method="onButtonPressed"]

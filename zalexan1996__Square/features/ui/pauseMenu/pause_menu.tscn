@@ -1,0 +1,75 @@
+[gd_scene load_steps=6 format=3 uid="uid://brbcxupsxnf6f"]
+
+[ext_resource type="Texture2D" uid="uid://d0ahmgmx1q2ho" path="res://features/world/endZone/assets/EndZone1.png" id="1_artu6"]
+[ext_resource type="Script" path="res://features/ui/pauseMenu/PauseMenu.cs" id="1_e8gnp"]
+[ext_resource type="Theme" uid="uid://0a6autu806av" path="res://features/ui/theme.tres" id="3_qxqy8"]
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_cdkkx"]
+texture = ExtResource("1_artu6")
+
+[sub_resource type="LabelSettings" id="LabelSettings_xgq7u"]
+font_size = 111
+
+[node name="CanvasLayer" type="CanvasLayer"]
+script = ExtResource("1_e8gnp")
+
+[node name="PauseMenu" type="Panel" parent="."]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxTexture_cdkkx")
+
+[node name="Label" type="Label" parent="PauseMenu"]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -28.5
+offset_right = 28.5
+offset_bottom = 26.0
+grow_horizontal = 2
+text = "Paused"
+label_settings = SubResource("LabelSettings_xgq7u")
+
+[node name="HBoxContainer" type="HBoxContainer" parent="PauseMenu"]
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -132.0
+offset_top = -150.0
+offset_right = 132.0
+offset_bottom = -110.0
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_constants/separation = 35
+
+[node name="RetryButton" type="Button" parent="PauseMenu/HBoxContainer"]
+layout_mode = 2
+theme = ExtResource("3_qxqy8")
+theme_override_font_sizes/font_size = 61
+text = "Retry Level"
+
+[node name="ResumeButton" type="Button" parent="PauseMenu/HBoxContainer"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 61
+text = "Resume"
+
+[node name="QuitGameButton" type="Button" parent="PauseMenu/HBoxContainer"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 61
+text = "Quit Game"
+
+[connection signal="Close" from="." to="." method="_on_close"]
+[connection signal="QuitGame" from="." to="." method="_on_quit_game"]
+[connection signal="RetryLevel" from="." to="." method="_on_retry_level"]
+[connection signal="mouse_entered" from="PauseMenu/HBoxContainer/RetryButton" to="." method="onHover"]
+[connection signal="pressed" from="PauseMenu/HBoxContainer/RetryButton" to="." method="onRetryPressed"]
+[connection signal="mouse_entered" from="PauseMenu/HBoxContainer/ResumeButton" to="." method="onHover"]
+[connection signal="pressed" from="PauseMenu/HBoxContainer/ResumeButton" to="." method="onResumePressed"]
+[connection signal="mouse_entered" from="PauseMenu/HBoxContainer/QuitGameButton" to="." method="onHover"]
+[connection signal="pressed" from="PauseMenu/HBoxContainer/QuitGameButton" to="." method="onQuitGamePressed"]

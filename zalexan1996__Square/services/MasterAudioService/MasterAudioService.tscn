@@ -1,0 +1,13 @@
+[gd_scene load_steps=4 format=3 uid="uid://c81aw5sw8uhu"]
+
+[ext_resource type="Script" path="res://services/MasterAudioService/MasterAudioService.cs" id="1_nlcwa"]
+[ext_resource type="AudioStream" uid="uid://c60pyabtx641l" path="res://common/assets/button_Hover.wav" id="2_styyu"]
+[ext_resource type="AudioStream" uid="uid://cq107fmdqncnr" path="res://common/assets/button_click.wav" id="3_fwavt"]
+
+[node name="MasterAudioService" type="Node" node_paths=PackedStringArray("AudioStreamPlayer")]
+script = ExtResource("1_nlcwa")
+AudioStreamPlayer = NodePath("AudioStreamPlayer")
+HoverStream = ExtResource("2_styyu")
+ClickStream = ExtResource("3_fwavt")
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="."]

@@ -1,0 +1,49 @@
+[gd_scene load_steps=7 format=3 uid="uid://dkeskjr7rkkeg"]
+
+[ext_resource type="Texture2D" uid="uid://d0ahmgmx1q2ho" path="res://features/world/endZone/assets/EndZone1.png" id="1_giijs"]
+[ext_resource type="Script" path="res://features/world/endZone/EndZone.cs" id="1_np1yq"]
+[ext_resource type="Texture2D" uid="uid://bw3gru8ive7qx" path="res://features/world/endZone/assets/EndZone2.png" id="2_afycq"]
+[ext_resource type="Texture2D" uid="uid://dmwmhqrujouhc" path="res://features/world/endZone/assets/EndZone3.png" id="3_cadww"]
+[ext_resource type="PackedScene" uid="uid://dpypk8jx5p2ac" path="res://features/square/components/rotation_component/rotation_component.tscn" id="5_iwi2s"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_qf7b3"]
+radius = 470.304
+
+[node name="endZone" type="Area2D"]
+collision_layer = 0
+collision_mask = 32
+script = ExtResource("1_np1yq")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(-5, 7)
+shape = SubResource("CircleShape2D_qf7b3")
+
+[node name="EndZone1" type="Sprite2D" parent="."]
+rotation = 1.0472
+scale = Vector2(0.9, 0.9)
+texture = ExtResource("1_giijs")
+
+[node name="rotation_component" parent="EndZone1" node_paths=PackedStringArray("AppliesTo") instance=ExtResource("5_iwi2s")]
+rotation = -1.0472
+scale = Vector2(1.11111, 1.11111)
+AppliesTo = NodePath("..")
+
+[node name="EndZone2" type="Sprite2D" parent="."]
+rotation = 0.523599
+scale = Vector2(0.8, 0.8)
+texture = ExtResource("2_afycq")
+
+[node name="rotation_component2" parent="EndZone2" node_paths=PackedStringArray("AppliesTo") instance=ExtResource("5_iwi2s")]
+rotation = -0.523599
+scale = Vector2(1.25, 1.25)
+AppliesTo = NodePath("..")
+RotationSpeed = 0.83
+
+[node name="EndZone3" type="Sprite2D" parent="."]
+texture = ExtResource("3_cadww")
+
+[node name="rotation_component" parent="EndZone3" node_paths=PackedStringArray("AppliesTo") instance=ExtResource("5_iwi2s")]
+AppliesTo = NodePath("..")
+RotationSpeed = 1.23
+
+[connection signal="body_entered" from="." to="." method="onPlayerOverap"]

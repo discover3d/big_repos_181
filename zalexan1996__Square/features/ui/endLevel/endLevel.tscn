@@ -1,0 +1,100 @@
+[gd_scene load_steps=7 format=3 uid="uid://exgvqayukejx"]
+
+[ext_resource type="Script" path="res://features/ui/endLevel/EndLevel.cs" id="1_51g5t"]
+[ext_resource type="Texture2D" uid="uid://b3dg1hrbcdwcy" path="res://features/ui/endLevel/StarMissing.png" id="1_fwfdd"]
+[ext_resource type="Texture2D" uid="uid://rvscbihvorno" path="res://features/ui/StarUI.png" id="2_o01g0"]
+[ext_resource type="PackedScene" uid="uid://ddx1mgeb1cakj" path="res://features/ui/UI.tscn" id="3_sptgk"]
+[ext_resource type="AudioStream" uid="uid://doi20xbdtx4lx" path="res://common/assets/sfx/success.wav" id="4_5vymy"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_vmbni"]
+font_size = 81
+
+[node name="endLevel" type="CanvasLayer" node_paths=PackedStringArray("Star1Sprite", "Star2Sprite", "Star3Sprite")]
+script = ExtResource("1_51g5t")
+Star1Sprite = NodePath("HBoxContainer/Star1")
+Star2Sprite = NodePath("HBoxContainer/Star2")
+Star3Sprite = NodePath("HBoxContainer/Star3")
+StarTexture = ExtResource("2_o01g0")
+UiScene = ExtResource("3_sptgk")
+SuccessSound = ExtResource("4_5vymy")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="."]
+anchors_preset = 10
+anchor_right = 1.0
+offset_bottom = 141.0
+grow_horizontal = 2
+
+[node name="Label" type="Label" parent="VBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 4
+text = "Level Complete
+"
+label_settings = SubResource("LabelSettings_vmbni")
+horizontal_alignment = 1
+
+[node name="Label2" type="Label" parent="VBoxContainer"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.423529, 0.423529, 0.423529, 1)
+theme_override_font_sizes/font_size = 31
+text = "Aim for three stars"
+horizontal_alignment = 1
+
+[node name="HBoxContainer" type="HBoxContainer" parent="."]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -196.0
+offset_top = -64.0
+offset_right = 196.0
+offset_bottom = 64.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 95
+
+[node name="Star1" type="TextureRect" parent="HBoxContainer"]
+layout_mode = 2
+texture = ExtResource("1_fwfdd")
+
+[node name="Star2" type="TextureRect" parent="HBoxContainer"]
+layout_mode = 2
+texture = ExtResource("1_fwfdd")
+
+[node name="Star3" type="TextureRect" parent="HBoxContainer"]
+layout_mode = 2
+texture = ExtResource("1_fwfdd")
+
+[node name="HBoxContainer2" type="HBoxContainer" parent="."]
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -115.145
+offset_bottom = -62.145
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_constants/separation = 95
+alignment = 1
+
+[node name="RetryButton" type="Button" parent="HBoxContainer2"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 32
+text = "Retry"
+
+[node name="ContinueButton" type="Button" parent="HBoxContainer2"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 32
+text = "Continue"
+
+[node name="QuitButton" type="Button" parent="HBoxContainer2"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 32
+text = "Quit"
+
+[connection signal="mouse_entered" from="HBoxContainer2/RetryButton" to="." method="onHover"]
+[connection signal="pressed" from="HBoxContainer2/RetryButton" to="." method="onRetryPressed"]
+[connection signal="mouse_entered" from="HBoxContainer2/ContinueButton" to="." method="onHover"]
+[connection signal="pressed" from="HBoxContainer2/ContinueButton" to="." method="onContinuePressed"]
+[connection signal="mouse_entered" from="HBoxContainer2/QuitButton" to="." method="onHover"]
+[connection signal="pressed" from="HBoxContainer2/QuitButton" to="." method="onQuitPressed"]

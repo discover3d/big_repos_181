@@ -1,0 +1,26 @@
+[gd_scene load_steps=5 format=3 uid="uid://ddx1mgeb1cakj"]
+
+[ext_resource type="Script" path="res://features/ui/UI.cs" id="1_lultg"]
+[ext_resource type="PackedScene" uid="uid://c3kghng4ikd7i" path="res://features/ui/mainMenu/mainMenu.tscn" id="2_a6cnq"]
+[ext_resource type="PackedScene" uid="uid://3xkvtiqfxa20" path="res://features/ui/loadGame/loadGame.tscn" id="3_g7t25"]
+[ext_resource type="PackedScene" uid="uid://cr8s3numrehod" path="res://features/ui/levelSelection/levelSelection.tscn" id="4_wd4kv"]
+
+[node name="ui" type="CanvasLayer" node_paths=PackedStringArray("MainMenu", "LoadGame", "LevelSelection")]
+script = ExtResource("1_lultg")
+MainMenu = NodePath("MainMenu")
+LoadGame = NodePath("LoadGame")
+LevelSelection = NodePath("LevelSelection")
+
+[node name="MainMenu" parent="." instance=ExtResource("2_a6cnq")]
+
+[node name="LoadGame" parent="." instance=ExtResource("3_g7t25")]
+visible = false
+
+[node name="LevelSelection" parent="." instance=ExtResource("4_wd4kv")]
+visible = false
+
+[connection signal="Begin" from="MainMenu" to="." method="onMainMenuBegin"]
+[connection signal="Quit" from="MainMenu" to="." method="onMainMenuQuit"]
+[connection signal="Back" from="LoadGame" to="." method="onLoadGameBack"]
+[connection signal="LoadSlot" from="LoadGame" to="." method="onLoadGameLoadSlot"]
+[connection signal="Back" from="LevelSelection" to="." method="onLevelSelectionBack"]

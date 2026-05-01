@@ -1,0 +1,59 @@
+[gd_scene load_steps=7 format=3 uid="uid://byltx83g35v12"]
+
+[ext_resource type="Script" path="res://features/ui/square_picker/square_picker.gd" id="1_uhgwh"]
+[ext_resource type="Texture2D" uid="uid://dkww30b45cepb" path="res://features/ui/square_picker/wheel_green.png" id="1_vyeil"]
+[ext_resource type="PackedScene" uid="uid://buv22be7x0pov" path="res://features/ui/square_picker/wheel_button.tscn" id="2_x0lh8"]
+[ext_resource type="Texture2D" uid="uid://k700fygbrui4" path="res://features/ui/square_picker/wheel_red.png" id="3_3k0v0"]
+[ext_resource type="Texture2D" uid="uid://dgth4fqhphr6j" path="res://features/square/springy_square/springy_square.png" id="4_441ko"]
+[ext_resource type="Texture2D" uid="uid://bo6wwokuuc7jx" path="res://features/ui/square_picker/wheel_purple.png" id="4_ajy0m"]
+
+[node name="square_picker" type="Control"]
+z_index = 2
+layout_mode = 3
+anchors_preset = 0
+script = ExtResource("1_uhgwh")
+
+[node name="WheelGreen" parent="." instance=ExtResource("2_x0lh8")]
+position = Vector2(-124, -96)
+rotation = -0.679638
+scale = Vector2(0.1, 0.1)
+square_path = "res://features/square/breaky_square/breaky_square.tscn"
+
+[node name="Sprite2D" parent="WheelGreen" index="1"]
+texture = ExtResource("1_vyeil")
+
+[node name="WheelBlue" parent="." instance=ExtResource("2_x0lh8")]
+position = Vector2(-45, -135)
+rotation = -0.237539
+scale = Vector2(0.1, 0.1)
+square_path = "res://features/square/springy_square/springy_square.tscn"
+
+[node name="CharacterPreview" parent="WheelBlue" index="2"]
+texture = ExtResource("4_441ko")
+hframes = 8
+
+[node name="WheelRed" parent="." instance=ExtResource("2_x0lh8")]
+position = Vector2(43, -137)
+rotation = 0.173043
+scale = Vector2(0.1, 0.1)
+
+[node name="Sprite2D" parent="WheelRed" index="1"]
+texture = ExtResource("3_3k0v0")
+
+[node name="WheelPurple" parent="." instance=ExtResource("2_x0lh8")]
+position = Vector2(124, -102)
+rotation = 0.624028
+scale = Vector2(0.1, 0.1)
+
+[node name="Sprite2D" parent="WheelPurple" index="1"]
+texture = ExtResource("4_ajy0m")
+
+[connection signal="Pressed" from="WheelGreen" to="." method="_on_wheel_green_pressed"]
+[connection signal="Pressed" from="WheelBlue" to="." method="_on_wheel_blue_pressed"]
+[connection signal="Pressed" from="WheelRed" to="." method="_on_wheel_red_pressed"]
+[connection signal="Pressed" from="WheelPurple" to="." method="_on_wheel_purple_pressed"]
+
+[editable path="WheelGreen"]
+[editable path="WheelBlue"]
+[editable path="WheelRed"]
+[editable path="WheelPurple"]

@@ -1,0 +1,27 @@
+[gd_scene load_steps=5 format=3 uid="uid://epntg5gdunl1"]
+
+[ext_resource type="Texture2D" uid="uid://b6l7f627bnilg" path="res://features/world/destroyable_wall/assets/destroyable_wall.png" id="1_0g0o5"]
+[ext_resource type="Script" path="res://features/world/destroyable_wall/scripts/DestroyableWall.cs" id="1_rrftp"]
+[ext_resource type="PackedScene" uid="uid://cifgkp8ab2265" path="res://features/square/components/damage_components/hitbox_component.tscn" id="2_jmdwn"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_tayt3"]
+size = Vector2(183, 183)
+
+[node name="StaticBody2D" type="StaticBody2D"]
+script = ExtResource("1_rrftp")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+texture = ExtResource("1_0g0o5")
+
+[node name="hitbox_component" parent="." instance=ExtResource("2_jmdwn")]
+
+[node name="CollisionShape2D" parent="hitbox_component" index="0"]
+position = Vector2(-1.5, 0.5)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(-1.5, 0.5)
+shape = SubResource("RectangleShape2D_tayt3")
+
+[connection signal="Die" from="hitbox_component" to="." method="onDestroy"]
+
+[editable path="hitbox_component"]

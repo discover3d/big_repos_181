@@ -1,0 +1,6 @@
+[gd_scene load_steps=2 format=3 uid="uid://dpypk8jx5p2ac"]
+
+[ext_resource type="Script" path="res://features/square/components/rotation_component/RotationComponent.cs" id="1_kg5cy"]
+
+[node name="rotation_component" type="Node2D"]
+script = ExtResource("1_kg5cy")

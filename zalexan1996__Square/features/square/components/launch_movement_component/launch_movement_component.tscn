@@ -1,0 +1,7 @@
+[gd_scene load_steps=2 format=3 uid="uid://ckt6fhhwm6ekl"]
+
+[ext_resource type="Script" path="res://features/square/components/launch_movement_component/LaunchMovementComponent.cs" id="1_cue7x"]
+
+[node name="launch_movement_component" type="Node2D"]
+script = ExtResource("1_cue7x")
+LaunchSpeed = 2000.0

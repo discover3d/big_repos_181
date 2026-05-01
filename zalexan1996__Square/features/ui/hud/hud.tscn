@@ -1,0 +1,27 @@
+[gd_scene load_steps=3 format=3 uid="uid://ctyf8fj4jwwuq"]
+
+[ext_resource type="Script" path="res://features/ui/hud/HUD.cs" id="1_ivdw1"]
+[ext_resource type="Texture2D" uid="uid://ccso2s4nbhb0q" path="res://features/world/star/Star.png" id="2_r27w1"]
+
+[node name="HUD" type="CanvasLayer" node_paths=PackedStringArray("Star1TextureRect", "Star2TextureRect", "Star3TextureRect")]
+script = ExtResource("1_ivdw1")
+Star1TextureRect = NodePath("HBoxContainer/Star1")
+Star2TextureRect = NodePath("HBoxContainer/Star2")
+Star3TextureRect = NodePath("HBoxContainer/Star3")
+
+[node name="HBoxContainer" type="HBoxContainer" parent="."]
+offset_right = 1024.0
+offset_bottom = 1024.0
+scale = Vector2(0.04, 0.04)
+
+[node name="Star1" type="TextureRect" parent="HBoxContainer"]
+layout_mode = 2
+texture = ExtResource("2_r27w1")
+
+[node name="Star2" type="TextureRect" parent="HBoxContainer"]
+layout_mode = 2
+texture = ExtResource("2_r27w1")
+
+[node name="Star3" type="TextureRect" parent="HBoxContainer"]
+layout_mode = 2
+texture = ExtResource("2_r27w1")

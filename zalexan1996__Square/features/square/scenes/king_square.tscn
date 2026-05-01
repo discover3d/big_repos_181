@@ -1,0 +1,61 @@
+[gd_scene load_steps=12 format=3 uid="uid://vnh6357q6w1b"]
+
+[ext_resource type="Script" path="res://features/square/scripts/KingSquare.cs" id="1_7tph6"]
+[ext_resource type="AudioStream" uid="uid://cki85o1gskgqx" path="res://common/assets/sfx/jump.wav" id="2_4m0x1"]
+[ext_resource type="Texture2D" uid="uid://bbt2d886x7ijc" path="res://features/square/assets/king_square.png" id="2_fbju8"]
+[ext_resource type="PackedScene" uid="uid://bsf1o8tqmg5a8" path="res://features/square/components/velocity_component/velocity_component.tscn" id="3_3ccn7"]
+[ext_resource type="AudioStream" uid="uid://dxoxbk1rgym0x" path="res://common/assets/sfx/land.wav" id="3_kljhq"]
+[ext_resource type="PackedScene" uid="uid://dq6brrvpwbk56" path="res://features/square/components/player_movement_component/basic_player_movement_component.tscn" id="4_foe1t"]
+[ext_resource type="AudioStream" uid="uid://qrasaehswlp6" path="res://common/assets/sfx/coin.wav" id="4_japle"]
+[ext_resource type="PackedScene" uid="uid://dpypk8jx5p2ac" path="res://features/square/components/rotation_component/rotation_component.tscn" id="5_6bvha"]
+[ext_resource type="PackedScene" uid="uid://bngvr44vqjf7v" path="res://features/square/components/star_collection_component/star_collection_component.tscn" id="6_3jjhp"]
+[ext_resource type="PackedScene" uid="uid://cifgkp8ab2265" path="res://features/square/components/damage_components/hitbox_component.tscn" id="8_150rk"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_c4htq"]
+radius = 46.0977
+
+[node name="king_square" type="CharacterBody2D" node_paths=PackedStringArray("BasicPlayerMovementComponent", "Camera2D", "VelocityComponent", "RotationComponent", "AudioStreamPlayer")]
+position = Vector2(1, 1)
+collision_layer = 34
+collision_mask = 33
+script = ExtResource("1_7tph6")
+BasicPlayerMovementComponent = NodePath("basic_player_movement_component")
+Camera2D = NodePath("Camera2D")
+VelocityComponent = NodePath("velocity_component")
+RotationComponent = NodePath("rotation_component")
+AudioStreamPlayer = NodePath("AudioStreamPlayer")
+JumpSound = ExtResource("2_4m0x1")
+LandSound = ExtResource("3_kljhq")
+CoinSound = ExtResource("4_japle")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("CircleShape2D_c4htq")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+scale = Vector2(0.1, 0.1)
+texture = ExtResource("2_fbju8")
+
+[node name="Camera2D" type="Camera2D" parent="."]
+
+[node name="velocity_component" parent="." instance=ExtResource("3_3ccn7")]
+
+[node name="basic_player_movement_component" parent="." node_paths=PackedStringArray("VelocityComponent", "Player") instance=ExtResource("4_foe1t")]
+VelocityComponent = NodePath("../velocity_component")
+Player = NodePath("..")
+
+[node name="rotation_component" parent="." node_paths=PackedStringArray("AppliesTo") instance=ExtResource("5_6bvha")]
+AppliesTo = NodePath("..")
+
+[node name="star_collection_component" parent="." instance=ExtResource("6_3jjhp")]
+
+[node name="CollisionShape2D" parent="star_collection_component/Area2D" index="0"]
+position = Vector2(-2.5, -0.5)
+
+[node name="hitbox_component" parent="." instance=ExtResource("8_150rk")]
+scale = Vector2(0.498228, 0.492587)
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="."]
+
+[connection signal="StarCollected" from="star_collection_component" to="." method="onStarCollected"]
+
+[editable path="star_collection_component"]

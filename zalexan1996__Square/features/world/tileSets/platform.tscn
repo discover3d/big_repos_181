@@ -1,0 +1,15 @@
+[gd_scene load_steps=3 format=3 uid="uid://dajbvv5a5dnn4"]
+
+[ext_resource type="Texture2D" uid="uid://l8b0clt2yaip" path="res://features/world/tileSets/assets/Platform.png" id="1_ku48v"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_yalbp"]
+size = Vector2(944, 990)
+
+[node name="StaticBody2D" type="StaticBody2D"]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(0, 11)
+shape = SubResource("RectangleShape2D_yalbp")
+
+[node name="Platform" type="Sprite2D" parent="."]
+texture = ExtResource("1_ku48v")

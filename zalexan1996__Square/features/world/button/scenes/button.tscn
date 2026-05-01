@@ -1,0 +1,36 @@
+[gd_scene load_steps=6 format=3 uid="uid://c4cjyp2el88al"]
+
+[ext_resource type="Script" path="res://features/world/button/scripts/ButtonComponent.cs" id="1_ioyqb"]
+[ext_resource type="Texture2D" uid="uid://dnp1j8n54jc74" path="res://features/world/button/assets/button_off.png" id="1_npj0y"]
+[ext_resource type="Texture2D" uid="uid://dtk34qbou7w2t" path="res://features/world/button/assets/button_on.png" id="2_41lv5"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_kxnd1"]
+size = Vector2(373, 78)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ckaeq"]
+size = Vector2(282, 44)
+
+[node name="button" type="StaticBody2D" node_paths=PackedStringArray("ButtonSprite")]
+script = ExtResource("1_ioyqb")
+OnTexture = ExtResource("2_41lv5")
+OffTexture = ExtResource("1_npj0y")
+ButtonSprite = NodePath("Sprite2D")
+
+[node name="BlockingVolume" type="CollisionShape2D" parent="."]
+position = Vector2(-2.5, -40)
+shape = SubResource("RectangleShape2D_kxnd1")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+position = Vector2(0, -258)
+texture = ExtResource("1_npj0y")
+
+[node name="InteractionVolume" type="Area2D" parent="."]
+collision_layer = 0
+collision_mask = 482
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="InteractionVolume"]
+position = Vector2(-4, -99)
+shape = SubResource("RectangleShape2D_ckaeq")
+
+[connection signal="body_entered" from="InteractionVolume" to="." method="onBodyEnter"]
+[connection signal="body_exited" from="InteractionVolume" to="." method="onBodyExit"]

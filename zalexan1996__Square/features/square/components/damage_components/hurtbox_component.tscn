@@ -1,0 +1,17 @@
+[gd_scene load_steps=3 format=3 uid="uid://ctxnerwjma45o"]
+
+[ext_resource type="Script" path="res://features/square/components/damage_components/HurtboxComponent.cs" id="1_0cdno"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_hcsg0"]
+size = Vector2(50, 53)
+
+[node name="hurtbox_component" type="Area2D"]
+collision_layer = 18
+collision_mask = 16
+script = ExtResource("1_0cdno")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("RectangleShape2D_hcsg0")
+
+[connection signal="area_entered" from="." to="." method="OnAreaEntered"]
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]

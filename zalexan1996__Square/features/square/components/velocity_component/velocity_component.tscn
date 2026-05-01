@@ -1,0 +1,12 @@
+[gd_scene load_steps=2 format=3 uid="uid://bsf1o8tqmg5a8"]
+
+[ext_resource type="Script" path="res://features/square/components/velocity_component/VelocityComponent.cs" id="1_x3meg"]
+
+[node name="velocity_component" type="Node2D" node_paths=PackedStringArray("VelocityOverrideTimer")]
+script = ExtResource("1_x3meg")
+VelocityOverrideTimer = NodePath("VelocityOverrideTimer")
+
+[node name="VelocityOverrideTimer" type="Timer" parent="."]
+one_shot = true
+
+[connection signal="timeout" from="VelocityOverrideTimer" to="." method="VelocityOverrideTimerTimeout"]

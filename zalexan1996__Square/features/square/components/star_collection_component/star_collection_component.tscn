@@ -1,0 +1,18 @@
+[gd_scene load_steps=3 format=3 uid="uid://bngvr44vqjf7v"]
+
+[ext_resource type="Script" path="res://features/square/components/star_collection_component/StarCollectionComponent.cs" id="1_np2r2"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_7uqsd"]
+size = Vector2(77, 83)
+
+[node name="star_collection_component" type="Node2D"]
+script = ExtResource("1_np2r2")
+
+[node name="Area2D" type="Area2D" parent="."]
+collision_layer = 2
+collision_mask = 4
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D"]
+shape = SubResource("RectangleShape2D_7uqsd")
+
+[connection signal="area_entered" from="Area2D" to="." method="onArea2DAreaEntered"]

@@ -1,0 +1,47 @@
+[gd_scene load_steps=9 format=3 uid="uid://cvn6dleic2hnv"]
+
+[ext_resource type="Script" path="res://features/square/scripts/BreakySquare.cs" id="1_l80ej"]
+[ext_resource type="PackedScene" uid="uid://bsf1o8tqmg5a8" path="res://features/square/components/velocity_component/velocity_component.tscn" id="2_csmgt"]
+[ext_resource type="AudioStream" uid="uid://oxkaruu86vxj" path="res://common/assets/sfx/Whoosh.wav" id="2_oogg4"]
+[ext_resource type="Texture2D" uid="uid://bt4dhfdru1mxx" path="res://features/square/assets/breaky_square.png" id="3_1mvtp"]
+[ext_resource type="AudioStream" uid="uid://cvarxipw37whq" path="res://common/assets/sfx/break.wav" id="3_4w33e"]
+[ext_resource type="PackedScene" uid="uid://ckt6fhhwm6ekl" path="res://features/square/components/launch_movement_component/launch_movement_component.tscn" id="4_nddw5"]
+[ext_resource type="PackedScene" uid="uid://ctxnerwjma45o" path="res://features/square/components/damage_components/hurtbox_component.tscn" id="6_02n5s"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_pno4d"]
+size = Vector2(94, 98)
+
+[node name="breaky_square" type="CharacterBody2D" node_paths=PackedStringArray("Camera2D", "LaunchMovementComponent", "VelocityComponent", "HurtboxComponent")]
+collision_layer = 67
+collision_mask = 65
+script = ExtResource("1_l80ej")
+Camera2D = NodePath("Camera2D")
+LaunchMovementComponent = NodePath("launch_movement_component")
+VelocityComponent = NodePath("velocity_component")
+HurtboxComponent = NodePath("hurtbox_component")
+WhooshSound = ExtResource("2_oogg4")
+BreakBlockSound = ExtResource("3_4w33e")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+scale = Vector2(0.1, 0.1)
+texture = ExtResource("3_1mvtp")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(-1, 0)
+shape = SubResource("RectangleShape2D_pno4d")
+
+[node name="Camera2D" type="Camera2D" parent="."]
+
+[node name="hurtbox_component" parent="." instance=ExtResource("6_02n5s")]
+position = Vector2(50, 0)
+monitoring = false
+
+[node name="launch_movement_component" parent="." node_paths=PackedStringArray("VelocityComponent", "Player") instance=ExtResource("4_nddw5")]
+VelocityComponent = NodePath("../velocity_component")
+Player = NodePath("..")
+
+[node name="velocity_component" parent="." instance=ExtResource("2_csmgt")]
+position = Vector2(-148, -106)
+
+[connection signal="CollidedWithDestructable" from="hurtbox_component" to="." method="onHurtboxCollision"]
+[connection signal="Launch" from="launch_movement_component" to="." method="onLaunch"]
